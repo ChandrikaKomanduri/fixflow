@@ -116,7 +116,7 @@ Demo students are created the same way (step 2) with `example.com` addresses. Th
 
 ### 4.5 Demo data scripts
 
-- `database/seed_data.sql`: idempotent. Marks the demo accounts `is_demo`, deletes existing demo complaints, and inserts about 10 `[DEMO]` complaints with history.
+- `database/seed_data.sql`: idempotent. Checks prerequisites (migration 001, admin, three demo accounts), labels the demo accounts, deletes existing demo complaints only, and inserts 11 `[DEMO]` complaints with backdated, consistent history.
 - `database/reset_demo_data.sql`: run before the presentation. Deletes **all** complaints (including testers'), then reloads demo data. It carries a clear warning header.
 
 ## 5. AI pipeline (`services/ai_service.py`)

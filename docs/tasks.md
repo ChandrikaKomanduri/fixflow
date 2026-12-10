@@ -14,8 +14,8 @@ Rule: one task at a time. Each task ends with tests, results, a suggested commit
 | T5 | Student dashboard, detail view, confirm and reopen | US-05–US-08 | ✅ |
 | T6 | Admin dashboard with counts, search and filters | US-09 | ✅ |
 | T7 | Admin complaint detail: AI panel, classification, technician, status | US-10–US-13 | ✅ |
-| T8 | Demo seed data and reset script | US-16 | 🟨 |
-| T9 | Testing, access-control verification, AI bug report | US-14, all | ⬜ |
+| T8 | Demo seed data and reset script | US-16 | ✅ |
+| T9 | Testing, access-control verification, AI bug report | US-14, all | 🟨 |
 | T10 | Deploy to Streamlit Community Cloud, smoke test, final README | US-15 | ⬜ |
 
 ---
