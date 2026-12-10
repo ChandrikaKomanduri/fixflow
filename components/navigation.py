@@ -32,6 +32,9 @@ PAGES: dict[str, PageDef] = {
         "pages/student_complaint_detail.py", "Complaint details", ":material/description:", "student"
     ),
     "admin_dashboard": PageDef("pages/admin_dashboard.py", "All complaints", ":material/dashboard:", "admin"),
+    "admin_complaint_detail": PageDef(
+        "pages/admin_complaint_detail.py", "Manage complaint", ":material/build:", "admin"
+    ),
 }
 
 # Links shown in the sidebar for each role, in order.

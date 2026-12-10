@@ -103,3 +103,18 @@ def confirm_resolution(complaint_id: str) -> None:
 
 def reopen(complaint_id: str, reason: str | None) -> None:
     _rpc("student_reopen", {"p_complaint_id": complaint_id, "p_reason": reason or None})
+
+
+# --- Admin reads (RLS: admins see every complaint) -----------------------------------------
+ADMIN_LIST_COLUMNS = (
+    "id, complaint_number, room_number, description, status, admin_approved_category, "
+    "admin_approved_priority, ai_suggested_category, ai_suggested_priority, ai_status, "
+    "safety_flag, assigned_technician_name, created_at, updated_at"
+)
+
+
+def list_all_complaints() -> list[dict]:
+    # Single-hostel MVP volumes are small; the API's default page size (1000 rows) is ample.
+    return _select(
+        get_client().table("complaints").select(ADMIN_LIST_COLUMNS).order("created_at", desc=True)
+    )

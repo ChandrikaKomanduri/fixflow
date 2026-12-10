@@ -12,8 +12,8 @@ Rule: one task at a time. Each task ends with tests, results, a suggested commit
 | T3 | Complaint submission form, validation, safety warnings, confirmation | US-04 | ✅ |
 | T4 | Gemini AI classification service and guardrails | US-04, US-10 | ✅ |
 | T5 | Student dashboard, detail view, confirm and reopen | US-05–US-08 | ✅ |
-| T6 | Admin dashboard with counts, search and filters | US-09 | 🟨 |
-| T7 | Admin complaint detail: AI panel, classification, technician, status | US-10–US-13 | ⬜ |
+| T6 | Admin dashboard with counts, search and filters | US-09 | ✅ |
+| T7 | Admin complaint detail: AI panel, classification, technician, status | US-10–US-13 | 🟨 |
 | T8 | Demo seed data and reset script | US-16 | ⬜ |
 | T9 | Testing, access-control verification, AI bug report | US-14, all | ⬜ |
 | T10 | Deploy to Streamlit Community Cloud, smoke test, final README | US-15 | ⬜ |
@@ -58,7 +58,7 @@ Rule: one task at a time. Each task ends with tests, results, a suggested commit
 ## T7: Admin complaint detail
 **Deliver:** `pages/admin_complaint_detail.py`, complaint service admin functions.
 **Done when:** accept-AI works; manual override works; the AI-unavailable message shows; the safety warning shows; technician allocation moves the complaint to Assigned; only valid transitions are offered and the database rejects the rest; there is no way to set Resolved.
-**Commit:** `feat: implement admin dashboard and complaint management`
+**Commit:** `feat: add admin complaint review and status management`
 
 ## T8: Demo data
 **Deliver:** `database/seed_data.sql`, `database/reset_demo_data.sql`, a demo-account setup guide.
