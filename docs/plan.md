@@ -6,7 +6,7 @@
 |---|---|---|
 | UI and server | Streamlit (Python), routing with `st.navigation` | streamlit 1.68.0 |
 | Auth and database | Supabase Auth plus Postgres with Row Level Security | supabase 2.34.1 |
-| AI | Google Gemini `gemini-2.5-flash` | google-genai 3.9.0 |
+| AI | Google Gemini `gemini-3.5-flash` (2.5 Flash retired for new users) | google-genai 3.9.0 |
 | Config | `.env` locally, Streamlit Secrets in production | python-dotenv 1.2.4 |
 | Time zones | IST via `zoneinfo` (`tzdata` for Windows) | tzdata 2026.6 |
 | Tests | pytest (dev only, `requirements-dev.txt`) | pytest 9.2.0 |
@@ -32,7 +32,8 @@ Browser ──HTTPS──► Streamlit server (Python)
 | `SUPABASE_URL` | app | Project URL |
 | `SUPABASE_PUBLISHABLE_KEY` | app | `sb_publishable_...` only. Never the secret key. |
 | `GEMINI_API_KEY` | app | Server-side only |
-| `GEMINI_MODEL` | app | Default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | app | Default `gemini-3.5-flash` |
+| `GEMINI_FALLBACK_MODEL` | app | Backup on rate limit or daily quota. Default `gemini-3.5-flash-lite`; empty disables it. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | tests only | Used by the access-control test script. Never hardcoded. |
 | `DEMO_STUDENT_1_EMAIL` / `_PASSWORD`, `DEMO_STUDENT_2_EMAIL` / `_PASSWORD` | tests only | Demo accounts for the access-control tests |
 

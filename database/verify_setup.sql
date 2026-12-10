@@ -61,6 +61,9 @@ with checks(check_name, passed) as (
   ('Safety keyword check works',
      public.ff_has_safety_keywords('Sparks from the switch board')
      and not public.ff_has_safety_keywords('Ceiling fan makes a squeaking noise')),
+  ('Power failure counts as a safety keyword (migration 001)',
+     public.ff_has_safety_keywords('Complete power failure on our floor')
+     and public.ff_has_safety_keywords('There is no power in my room')),
   ('Every auth user has a profile',
      not exists (select 1 from auth.users u where not exists (select 1 from public.profiles p where p.id = u.id))),
   ('Exactly one admin (run promote_admin.sql first)',

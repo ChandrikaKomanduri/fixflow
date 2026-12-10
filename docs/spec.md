@@ -65,7 +65,7 @@ No other transitions are allowed. The admin can never set `Resolved` or `Reopene
 
 ### 4.4 Safety keywords
 
-`fire`, `spark`, `electrocution`, `flooding`, `gas leak`, `smoke`, `burning`, `short circuit`, `electric shock`, `collapsed`, `emergency`
+`fire`, `spark`, `electrocution`, `flooding`, `gas leak`, `smoke`, `burning`, `short circuit`, `electric shock`, `collapsed`, `emergency`, `power failure`, `no power` (the last two were added after the T4 evaluation showed power failures, which are Urgent under 4.2, went unflagged when the AI was unavailable)
 
 These are matched case-insensitively against the description, independently of the AI.
 
@@ -162,7 +162,7 @@ Priority: **M** = Must, **S** = Should (both confirmed in scope), **C** = Could 
 
 ## 6. AI classification
 
-- Model: `gemini-2.5-flash` via the `google-genai` Python package. Temperature 0, JSON output, timeout about 10 s.
+- Model: `gemini-3.5-flash` via the `google-genai` Python package (`gemini-2.5-flash` was planned, but Google no longer offers it to new API users). The "thinking off" setting is sent; if a model rejects it (HTTP 400), the call is retried once without it. If the main model is rate-limited or over its daily quota (HTTP 429/500/503), FixFlow switches to the backup model `GEMINI_FALLBACK_MODEL` (default `gemini-3.5-flash-lite`), then retries the backup once after 3 s. Temperature 0, JSON output, timeout about 10 s.
 - Input: the redacted description only.
 - Output: `{"category", "priority", "technician_type"}`, validated against the allowed lists with fallbacks.
 - `ai_status`: `Pending` (just saved), `Completed`, `Unavailable` (API error or timeout), `Error` (malformed or unusable response).
@@ -180,3 +180,4 @@ Technician login or dashboard. WhatsApp, SMS or phone automation. Payments. Nati
 3. AI suggestions are saved from the student's own session, because no secret key is used. The database restricts them to allowed values and a single write, and an admin always reviews them, but a technically skilled user could store a misleading *suggestion*.
 4. FixFlow is not an emergency service and sends no alerts.
 5. Logins are held in server memory for the browser tab's session. Refreshing the page or opening a new tab requires logging in again (no persistent "remember me" cookie in the MVP).
+6. The Gemini free tier allows 20 requests per day per model. With the backup model that is about 40 AI classifications a day; beyond that, complaints are saved with AI "Unavailable" and classified manually. Enabling billing on the Google AI project removes this limit.

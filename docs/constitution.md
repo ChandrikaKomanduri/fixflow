@@ -56,7 +56,7 @@ These are the permanent rules for building FixFlow. They apply to every task, an
 
 ## 7. Engineering
 
-1. Python with Streamlit for the app, Supabase (Postgres plus Auth) for data, `google-genai` with `gemini-2.5-flash` for AI.
+1. Python with Streamlit for the app, Supabase (Postgres plus Auth) for data, `google-genai` with `gemini-3.5-flash` for AI (changed from `gemini-2.5-flash`, which Google retired for new API users, with the owner's approval).
 2. Pin dependency versions in `requirements.txt`.
 3. Keep business rules (allowed values, transitions, keywords) in one place: `config/constants.py` for Python, mirrored in database `CHECK` constraints and functions.
 4. Commit messages follow `type: summary` (`docs:`, `feat:`, `fix:`, `test:`, `chore:`, `deploy:`).

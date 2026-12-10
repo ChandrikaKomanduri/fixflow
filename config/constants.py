@@ -57,14 +57,17 @@ REMARKS_MAX = 500
 # --- Safety keywords (mirrors ff_has_safety_keywords in setup.sql) ---------------------
 SAFETY_KEYWORDS = [
     "fire", "spark", "electrocution", "flooding", "gas leak", "smoke", "burning",
-    "short circuit", "electric shock", "collapsed", "emergency",
+    "short circuit", "electric shock", "collapsed", "emergency", "power failure", "no power",
 ]
-SAFETY_PATTERN = re.compile(
-    r"\b(fires?|sparks?|sparking|electrocution|electrocuted|flood|floods|flooding|flooded"
+# Word forms matched. MUST equal the alternation inside ff_has_safety_keywords()
+# in database/setup.sql (tests/test_safety_sync.py checks this).
+SAFETY_TERMS_REGEX = (
+    r"fires?|sparks?|sparking|electrocution|electrocuted|flood|floods|flooding|flooded"
     r"|gas\s+leak(s|ing)?|smoke|smoking|burning|burnt|short\s+circuit(s|ed)?"
-    r"|electric\s+shock(s)?|collapsed?|collapsing|emergency)\b",
-    re.IGNORECASE,
+    r"|electric\s+shock(s)?|collapsed?|collapsing|emergency"
+    r"|power\s+failures?|no\s+power"
 )
+SAFETY_PATTERN = re.compile(rf"\b({SAFETY_TERMS_REGEX})\b", re.IGNORECASE)
 
 SAFETY_NOTICE = (
     "If you are experiencing a potential fire, electrical hazard, flooding, or any safety "

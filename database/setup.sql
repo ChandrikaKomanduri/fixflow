@@ -51,7 +51,8 @@ language sql immutable set search_path = '' as $$
   select coalesce(p_text, '') ~* (
     '\m(fires?|sparks?|sparking|electrocution|electrocuted|flood|floods|flooding|flooded'
     || '|gas\s+leak(s|ing)?|smoke|smoking|burning|burnt|short\s+circuit(s|ed)?'
-    || '|electric\s+shock(s)?|collapsed?|collapsing|emergency)\M'
+    || '|electric\s+shock(s)?|collapsed?|collapsing|emergency'
+    || '|power\s+failures?|no\s+power)\M'
   )
 $$;
 

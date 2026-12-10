@@ -10,7 +10,7 @@ Rule: one task at a time. Each task ends with tests, results, a suggested commit
 | T1 | Database schema, RLS, functions, admin provisioning | US-03, US-14 | ✅ |
 | T2 | Supabase connection, registration, login, logout, role routing, header and sidebar | US-01, US-02 | ✅ |
 | T3 | Complaint submission form, validation, safety warnings, confirmation | US-04 | ✅ |
-| T4 | Gemini AI classification service and guardrails | US-04, US-10 | 🟨 |
+| T4 | Gemini AI classification service and guardrails | US-04, US-10 | ✅ |
 | T5 | Student dashboard, detail view, confirm and reopen | US-05–US-08 | ⬜ |
 | T6 | Admin dashboard with counts, search and filters | US-09 | ⬜ |
 | T7 | Admin complaint detail: AI panel, classification, technician, status | US-10–US-13 | ⬜ |

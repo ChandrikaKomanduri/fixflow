@@ -51,4 +51,16 @@ def gemini_api_key() -> str | None:
 
 
 def gemini_model() -> str:
-    return get_setting("GEMINI_MODEL", default="gemini-2.5-flash")
+    return get_setting("GEMINI_MODEL", default="gemini-3.5-flash")
+
+
+def gemini_fallback_model() -> str | None:
+    """Backup model used when the main one is rate-limited or over its daily quota.
+    Set GEMINI_FALLBACK_MODEL to an empty value to disable."""
+    value = os.environ.get("GEMINI_FALLBACK_MODEL")
+    secret = _from_streamlit_secrets("GEMINI_FALLBACK_MODEL")
+    if secret is not None:
+        return secret or None
+    if value is not None:
+        return value.strip() or None
+    return "gemini-3.5-flash-lite"

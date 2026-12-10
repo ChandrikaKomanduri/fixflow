@@ -109,6 +109,10 @@ if st.button("Submit complaint", type="primary", width="stretch", icon=":materia
         except FixFlowError as exc:
             st.error(f"Your complaint was not submitted. {exc}", icon=":material/error:")
         else:
+            # The complaint is saved. AI classification is a bonus step: it can
+            # fail without affecting the complaint (admin then classifies manually).
+            with st.spinner("Complaint saved. Analysing it to help the hostel office prioritise…"):
+                complaint_service.classify_and_record(result.id, desc_clean)
             st.session_state[_RESULT_KEY] = {
                 "id": result.id,
                 "number": result.complaint_number,
