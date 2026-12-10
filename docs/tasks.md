@@ -7,8 +7,8 @@ Rule: one task at a time. Each task ends with tests, results, a suggested commit
 | # | Task | User stories | Status |
 |---|---|---|---|
 | T0 | Spec documents, repo hygiene, config skeleton | none | ✅ |
-| T1 | Database schema, RLS, functions, admin provisioning | US-03, US-14 | 🟨 |
-| T2 | Supabase connection, registration, login, logout, role routing, header and sidebar | US-01, US-02 | ⬜ |
+| T1 | Database schema, RLS, functions, admin provisioning | US-03, US-14 | ✅ |
+| T2 | Supabase connection, registration, login, logout, role routing, header and sidebar | US-01, US-02 | 🟨 |
 | T3 | Complaint submission form, validation, safety warnings, confirmation | US-04 | ⬜ |
 | T4 | Gemini AI classification service and guardrails | US-04, US-10 | ⬜ |
 | T5 | Student dashboard, detail view, confirm and reopen | US-05–US-08 | ⬜ |

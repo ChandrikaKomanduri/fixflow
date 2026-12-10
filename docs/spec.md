@@ -145,6 +145,8 @@ Priority: **M** = Must, **S** = Should (both confirmed in scope), **C** = Could 
 **US-12 (M) Record technician allocation.**
 - Technician name (free text, 2–100 chars) and technician type (allowed list).
 - Saving from `Submitted` or `Reopened` moves the complaint to `Assigned`.
+- "Manual Review Required" is a classification outcome, not a technician, so it cannot be used when assigning.
+- At `Assigned` or `In Progress` the admin can correct the technician's details without changing the status.
 
 **US-13 (M) Update status.**
 - Only the valid next admin transition is offered, with optional remarks and a confirmation step.
