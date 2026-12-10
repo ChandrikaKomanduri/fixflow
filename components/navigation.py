@@ -25,12 +25,15 @@ PAGES: dict[str, PageDef] = {
     "login": PageDef("pages/login.py", "Log in", ":material/login:", None),
     "register": PageDef("pages/register.py", "Create account", ":material/person_add:", None),
     "student_dashboard": PageDef("pages/student_dashboard.py", "My complaints", ":material/home:", "student"),
+    "submit_complaint": PageDef(
+        "pages/submit_complaint.py", "Report an issue", ":material/add_circle:", "student"
+    ),
     "admin_dashboard": PageDef("pages/admin_dashboard.py", "All complaints", ":material/dashboard:", "admin"),
 }
 
 # Links shown in the sidebar for each role, in order.
 MENU = {
-    "student": ["student_dashboard"],
+    "student": ["student_dashboard", "submit_complaint"],
     "admin": ["admin_dashboard"],
 }
 
