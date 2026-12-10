@@ -28,6 +28,9 @@ PAGES: dict[str, PageDef] = {
     "submit_complaint": PageDef(
         "pages/submit_complaint.py", "Report an issue", ":material/add_circle:", "student"
     ),
+    "student_complaint_detail": PageDef(
+        "pages/student_complaint_detail.py", "Complaint details", ":material/description:", "student"
+    ),
     "admin_dashboard": PageDef("pages/admin_dashboard.py", "All complaints", ":material/dashboard:", "admin"),
 }
 
@@ -79,3 +82,15 @@ def show_flash() -> None:
     item = st.session_state.pop(_FLASH_KEY, None)
     if item:
         st.toast(item[0], icon=item[1])
+
+
+def handle_backend_error(exc: Exception, prefix: str = "") -> None:
+    """Show a friendly error; on an expired session, log out and return to login."""
+    from services import auth_service
+    from services.errors import SessionExpiredError
+
+    if isinstance(exc, SessionExpiredError):
+        auth_service.logout()
+        flash(str(exc), icon=":material/lock:")
+        go("login")
+    st.error(f"{prefix}{exc}", icon=":material/error:")

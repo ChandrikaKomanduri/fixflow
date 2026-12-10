@@ -181,3 +181,4 @@ Technician login or dashboard. WhatsApp, SMS or phone automation. Payments. Nati
 4. FixFlow is not an emergency service and sends no alerts.
 5. Logins are held in server memory for the browser tab's session. Refreshing the page or opening a new tab requires logging in again (no persistent "remember me" cookie in the MVP).
 6. The Gemini free tier allows 20 requests per day per model. With the backup model that is about 40 AI classifications a day; beyond that, complaints are saved with AI "Unavailable" and classified manually. Enabling billing on the Google AI project removes this limit.
+7. Students never see AI suggestions in the app (the student pages don't request those columns). Row Level Security works per row, though, so a student calling the API directly could read the AI suggestion columns of their **own** complaints, never anyone else's. Hiding them would need a separate view or function; it was judged unnecessary for the MVP.

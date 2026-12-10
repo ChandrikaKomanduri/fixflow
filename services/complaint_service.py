@@ -56,3 +56,50 @@ def classify_and_record(complaint_id: str, description: str) -> str:
         logging.getLogger("fixflow").warning("Could not store AI result for %s", complaint_id)
         return "Pending"
     return result.ai_status
+
+
+# --- Student reads (RLS returns only the signed-in student's rows) ------------------------
+# AI suggestion columns are deliberately not selected for students.
+STUDENT_COLUMNS = (
+    "id, complaint_number, room_number, description, status, admin_approved_category, "
+    "admin_approved_priority, assigned_technician_name, assigned_technician_type, "
+    "created_at, updated_at, resolved_at, reopen_count"
+)
+
+
+def _select(builder):
+    try:
+        return builder.execute().data
+    except Exception as exc:  # noqa: BLE001
+        raise to_friendly(exc) from exc
+
+
+def list_my_complaints() -> list[dict]:
+    return _select(
+        get_client().table("complaints").select(STUDENT_COLUMNS).order("created_at", desc=True)
+    )
+
+
+def get_my_complaint(complaint_number: int) -> dict | None:
+    rows = _select(
+        get_client().table("complaints").select(STUDENT_COLUMNS)
+        .eq("complaint_number", complaint_number).limit(1)
+    )
+    return rows[0] if rows else None
+
+
+def get_history(complaint_id: str) -> list[dict]:
+    return _select(
+        get_client().table("complaint_status_history")
+        .select("old_status, new_status, changed_by, remarks, created_at")
+        .eq("complaint_id", complaint_id).order("created_at")
+    )
+
+
+# --- Student actions (database checks ownership and status) -------------------------------
+def confirm_resolution(complaint_id: str) -> None:
+    _rpc("student_confirm_resolution", {"p_complaint_id": complaint_id})
+
+
+def reopen(complaint_id: str, reason: str | None) -> None:
+    _rpc("student_reopen", {"p_complaint_id": complaint_id, "p_reason": reason or None})
