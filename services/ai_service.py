@@ -109,6 +109,9 @@ Priority rules:
 
 Technician guidance: Electrical -> Electrician; Plumbing -> Plumber; Furniture, doors, windows, locks -> Carpenter;
 Network/Wi-Fi -> IT Support; other building upkeep -> General Maintenance.
+A fault in an electrical appliance or fitting itself (air conditioner, geyser/water heater, fan, light, socket)
+is Electrical -> Electrician even when water is involved, e.g. an AC dripping water. Leaks from pipes, taps,
+tanks, cisterns or drains are Plumbing -> Plumber.
 If the text does not describe a maintenance problem, or is too vague to classify, use
 category "Other", priority "Low" and technician_type "Manual Review Required".
 

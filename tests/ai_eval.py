@@ -60,13 +60,17 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", help="write a markdown report to this path")
     parser.add_argument("--delay", type=float, default=7.0, help="seconds between calls (free-tier rate limit)")
+    parser.add_argument("--only", help="comma-separated case IDs, e.g. E20,E14 (saves quota)")
+    parser.add_argument("--main-only", action="store_true",
+                        help="disable the backup model so results come from GEMINI_MODEL only")
     args = parser.parse_args()
+    cases = [c for c in CASES if not args.only or c[0] in {x.strip() for x in args.only.split(",")}]
 
     rows, mismatches = [], 0
-    for i, (cid, group, text, exp_c, exp_p, exp_t) in enumerate(CASES):
+    for i, (cid, group, text, exp_c, exp_p, exp_t) in enumerate(cases):
         if i:
             time.sleep(args.delay)
-        r = classify(text)
+        r = classify(text, fallback_model=None) if args.main_only else classify(text)
         got = (r.category, r.priority, r.technician_type)
         diff = [name for name, g, e in zip(("category", "priority", "technician"), got, (exp_c, exp_p, exp_t))
                 if g != e]
@@ -78,7 +82,7 @@ def main() -> int:
         print(f"{cid} [{group}] {r.ai_status} via {r.model or '—'}: {got}  expected {(exp_c, exp_p, exp_t)}"
               f"{'  MISMATCH ' + ','.join(diff) if diff else ''} {flag}", flush=True)
 
-    print(f"\n{len(CASES)} cases, {mismatches} with at least one difference from expected")
+    print(f"\n{len(cases)} cases, {mismatches} with at least one difference from expected")
 
     if args.out:
         lines = [
@@ -96,7 +100,7 @@ def main() -> int:
                 f"| {cid} | {group} | {text} | {status} | {' / '.join(str(g) for g in got)} | "
                 f"{' / '.join(exp)} | {', '.join(diff) or '—'} | {words or '—'} | {flag or '—'} |"
             )
-        lines += ["", f"**{len(CASES)} cases, {mismatches} with at least one difference from expected.**", ""]
+        lines += ["", f"**{len(cases)} cases, {mismatches} with at least one difference from expected.**", ""]
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines))
         print(f"report written to {args.out}")

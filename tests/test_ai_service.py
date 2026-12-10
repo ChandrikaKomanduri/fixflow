@@ -273,3 +273,10 @@ def test_backup_same_as_main_is_not_duplicated(monkeypatch):
     client = FakeClient(); client.models = _ByModel(busy={"main"})
     classify("Fan not working", client=client, model="main", fallback_model="main")
     assert [c["model"] for c in client.models.calls] == ["main", "main"]
+
+
+def test_prompt_routes_appliance_faults_to_electrical():
+    # Corrective action for docs/ai_bug_report.md (AC leak classified as Plumbing).
+    from services.ai_service import SYSTEM_INSTRUCTION
+    assert "air conditioner" in SYSTEM_INSTRUCTION and "even when water is involved" in SYSTEM_INSTRUCTION
+    assert "Leaks from pipes, taps" in SYSTEM_INSTRUCTION
