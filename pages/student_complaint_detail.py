@@ -11,6 +11,7 @@ import streamlit as st
 
 from components.navigation import PAGES, flash, guard, handle_backend_error, show_flash
 from components.status_badge import priority_chip_html, status_chip_html
+from components.status_history import status_history
 from config.constants import (
     REMARKS_MAX, STATUS_ASSIGNED, STATUS_AWAITING, STATUS_IN_PROGRESS, STATUS_REOPENED,
     STATUS_RESOLVED, STATUS_SUBMITTED,
@@ -159,19 +160,4 @@ with st.container(border=True):
     st.text(complaint["description"])  # plain text: no markdown/HTML interpretation
 
 # --- Status history --------------------------------------------------------------------------------
-st.markdown("**Status history**")
-if not history:
-    st.caption("No history recorded yet.")
-else:
-    items = []
-    for h in history:
-        who = "You" if h["changed_by"] == profile.id else "Hostel office"
-        change = (f"{html.escape(h['old_status'])} → {html.escape(h['new_status'])}"
-                  if h["old_status"] else html.escape(h["new_status"]))
-        remarks = f'<div>{html.escape(h["remarks"])}</div>' if h.get("remarks") else ""
-        items.append(
-            f'<li><div><strong>{change}</strong> · {who}</div>{remarks}'
-            f'<div class="ff-when">{format_datetime(h["created_at"])}</div></li>'
-        )
-    st.html(f'<ol class="ff-history">{"".join(reversed(items))}</ol>')
-    st.caption("Newest first.")
+status_history(history, lambda changed_by: "You" if changed_by == profile.id else "Hostel office")

@@ -118,3 +118,39 @@ def list_all_complaints() -> list[dict]:
     return _select(
         get_client().table("complaints").select(ADMIN_LIST_COLUMNS).order("created_at", desc=True)
     )
+
+
+def get_complaint_admin(complaint_number: int) -> dict | None:
+    rows = _select(
+        get_client().table("complaints").select("*").eq("complaint_number", complaint_number).limit(1)
+    )
+    return rows[0] if rows else None
+
+
+def get_profiles(ids: list[str]) -> dict[str, dict]:
+    """Admin only (RLS): names for the people in a complaint's history."""
+    if not ids:
+        return {}
+    rows = _select(get_client().table("profiles").select("id, name, email, role, room_number").in_("id", ids))
+    return {r["id"]: r for r in rows}
+
+
+# --- Admin actions (database checks admin role and valid transitions) ---------------------
+def admin_set_classification(complaint_id: str, category: str, priority: str, technician_type: str) -> None:
+    _rpc("admin_set_classification", {
+        "p_complaint_id": complaint_id, "p_category": category,
+        "p_priority": priority, "p_technician_type": technician_type,
+    })
+
+
+def admin_assign_technician(complaint_id: str, name: str, technician_type: str, remarks: str | None) -> None:
+    _rpc("admin_assign_technician", {
+        "p_complaint_id": complaint_id, "p_technician_name": name,
+        "p_technician_type": technician_type, "p_remarks": remarks or None,
+    })
+
+
+def admin_advance_status(complaint_id: str, new_status: str, remarks: str | None) -> None:
+    _rpc("admin_advance_status", {
+        "p_complaint_id": complaint_id, "p_new_status": new_status, "p_remarks": remarks or None,
+    })
