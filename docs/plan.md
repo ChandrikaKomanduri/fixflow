@@ -23,7 +23,7 @@ Browser ──HTTPS──► Streamlit server (Python)
 - The browser only receives rendered UI. API keys never leave the server.
 - On login, a Supabase client is created **per Streamlit session** and stored in `st.session_state`. It is never stored in `st.cache_resource`, so sessions are never shared between users.
 - The user's role comes from the `profiles` table (protected by RLS), never from client-side state.
-- `st.navigation` builds the menu from the role. Files in `pages/` are not auto-listed when `st.navigation` is used.
+- All pages are registered with `st.navigation(position="hidden")`, so Streamlit lists none of them automatically. The visible menu is built per role in `components/sidebar.py`, and every page starts with `guard(role)`, which redirects anyone with the wrong role. (Registering only the role's pages made Streamlit show a "Page not found" dialog on login, logout and refresh.) Data access is still decided by RLS and the database functions.
 
 ## 3. Configuration
 

@@ -11,6 +11,7 @@ Claude Code instructions for FixFlow. Start with [AGENTS.md](AGENTS.md) and the 
 - Never read, print, hardcode or commit secret values. `.env` and `.streamlit/secrets.toml` are git-ignored; `.env.example` holds placeholders only.
 - The app uses only `SUPABASE_PUBLISHABLE_KEY`. Never use the Supabase secret or service-role key.
 - Admin credentials come from environment variables (tests only) and never appear in committed files.
+- Before **every** commit, scan the staged diff for keys, passwords and real email addresses. `database/promote_admin.sql` must keep its `REPLACE_WITH_...` placeholders; edit them only in the Supabase SQL Editor.
 - Permissions are enforced in Postgres (RLS + SECURITY DEFINER functions), not only in the UI.
 - Only the redacted complaint description goes to Gemini.
 - No per-user Supabase client in `st.cache_resource`. Keep it in `st.session_state`.

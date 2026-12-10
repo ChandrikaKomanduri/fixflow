@@ -179,3 +179,4 @@ Technician login or dashboard. WhatsApp, SMS or phone automation. Payments. Nati
 2. AI redaction is best-effort. Descriptions may still contain personal data.
 3. AI suggestions are saved from the student's own session, because no secret key is used. The database restricts them to allowed values and a single write, and an admin always reviews them, but a technically skilled user could store a misleading *suggestion*.
 4. FixFlow is not an emergency service and sends no alerts.
+5. Logins are held in server memory for the browser tab's session. Refreshing the page or opening a new tab requires logging in again (no persistent "remember me" cookie in the MVP).
